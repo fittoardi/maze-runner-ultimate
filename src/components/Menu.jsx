@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
-import { FaUser, FaUsers, FaDice, FaTools, FaPlay, FaPlus, FaSave, FaTimes, FaEdit, FaTrash, FaArrowLeft, FaGamepad } from 'react-icons/fa';
+import { FaUser, FaUsers, FaDice, FaTools, FaPlay, FaArrowLeft, FaGamepad } from 'react-icons/fa';
+
+// ⚠️ PENTING: Pastikan path/lokasi file gambar sesuai dengan tempat kamu menyimpannya
+// Jika file ada di folder yang sama dengan Menu.js, gunakan './logo.png'
+import logoImg from "../assets/Logo.png";
 
 const Menu = ({ onStart }) => {
   const [mode, setMode] = useState('single');
@@ -20,7 +24,7 @@ const Menu = ({ onStart }) => {
     }
   };
 
-  // --- LOGIC CRUD (SAMA SEPERTI SEBELUMNYA) ---
+  // --- LOGIC CRUD ---
   const validate = () => {
     if (!form.t || !form.a || !form.b) {
       alert("Mohon isi Pertanyaan serta minimal Opsi A dan B!");
@@ -103,7 +107,7 @@ const Menu = ({ onStart }) => {
           border-radius: 24px;
           padding: 40px;
           width: 100%;
-          max-width: 1200px; /* Lebar maksimal desktop */
+          max-width: 1200px;
           box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
           
           /* Layout 2 Kolom untuk Desktop */
@@ -113,31 +117,38 @@ const Menu = ({ onStart }) => {
           align-items: center;
         }
 
-        /* Kolom Kiri: Branding */
+        /* Kolom Kiri: Branding & Logo */
         .hero-section {
-          text-align: left;
+          text-align: center; /* Center logo di mobile dan desktop agar rapi */
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
         }
-        .hero-title {
-          font-size: 4rem;
-          font-weight: 900;
-          line-height: 1;
-          background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          margin-bottom: 10px;
+        
+        /* STYLE KHUSUS LOGO GAMBAR */
+        .hero-logo {
+            width: 100%;
+            max-width: 450px; /* Batas lebar logo agar tidak terlalu besar */
+            height: auto;
+            /* Efek bayangan neon agar menyatu dengan background */
+            filter: drop-shadow(0 0 25px rgba(59, 130, 246, 0.4)); 
+            margin-bottom: 20px;
+            animation: float 6s ease-in-out infinite; /* Animasi melayang halus */
         }
-        .hero-subtitle {
-          font-size: 1.2rem;
-          color: #94a3b8;
-          letter-spacing: 4px;
-          text-transform: uppercase;
-          margin-bottom: 30px;
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
         }
+
         .hero-desc {
-          font-size: 1rem;
+          font-size: 1.1rem;
           color: #cbd5e1;
           line-height: 1.6;
           max-width: 90%;
+          text-align: center; /* Deskripsi centered */
         }
 
         /* Kolom Kanan: Controls */
@@ -166,6 +177,7 @@ const Menu = ({ onStart }) => {
         .btn-active-cyan { background: linear-gradient(135deg, #06b6d4, #3b82f6); box-shadow: 0 0 20px rgba(6, 182, 212, 0.4); border: 1px solid transparent; }
         .btn-inactive { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; }
         .btn-inactive:hover { background: rgba(255,255,255,0.1); }
+        
         .btn-action {
           width: 100%; padding: 18px; border: none; border-radius: 12px;
           font-size: 1.3rem; font-weight: bold; color: white; cursor: pointer;
@@ -175,33 +187,28 @@ const Menu = ({ onStart }) => {
         .btn-action:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
         .btn-green { background: linear-gradient(135deg, #22c55e, #10b981); }
         .btn-blue { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
-        .btn-red { background: linear-gradient(135deg, #ef4444, #dc2626); }
-
-        /* Custom Mode View (Full Width) */
-        .custom-panel {
-            grid-column: span 2; /* Mengambil lebar penuh */
-        }
+        
+        /* Custom Mode Styles */
+        .custom-panel { grid-column: span 2; }
         .inp-field { 
             width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569; 
             background: #fff; color: #1e293b; margin-bottom: 10px;
         }
 
-        /* --- RESPONSIVE MOBILE (< 768px) --- */
+        /* --- RESPONSIVE MOBILE (< 900px) --- */
         @media (max-width: 900px) {
           .menu-panel {
-            grid-template-columns: 1fr; /* Jadi 1 kolom */
+            grid-template-columns: 1fr;
             padding: 25px;
             gap: 30px;
           }
-          .hero-section { text-align: center; }
-          .hero-title { font-size: 2.5rem; }
-          .hero-desc { margin: 0 auto 20px auto; }
-          .grid-4 { grid-template-columns: 1fr 1fr; } /* Tombol difficulty jadi 2 baris */
+          .hero-logo { max-width: 300px; } /* Logo lebih kecil di HP */
+          .grid-4 { grid-template-columns: 1fr 1fr; }
           .custom-panel { grid-column: span 1; }
         }
       `}</style>
 
-      {/* TAMPILAN CUSTOM SOAL (Memenuhi Panel) */}
+      {/* TAMPILAN CUSTOM SOAL */}
       {view === 'custom' ? (
         <div className="menu-panel">
           <div className="custom-panel">
@@ -255,14 +262,15 @@ const Menu = ({ onStart }) => {
           </div>
         </div>
       ) : (
-        /* TAMPILAN MENU UTAMA (Split Layout) */
+        /* TAMPILAN MENU UTAMA */
         <div className="menu-panel">
           
-          {/* BAGIAN KIRI: HERO / BRANDING */}
+          {/* BAGIAN KIRI: LOGO GAMBAR */}
           <div className="hero-section">
-            <div style={{fontSize: '5rem', marginBottom: '-10px'}}>🌀</div>
-            <h1 className="hero-title">MAZE<br/>RUNNER</h1>
-            <div className="hero-subtitle">Ultimate Edition</div>
+            
+            {/* INI BAGIAN GAMBAR LOGO */}
+            <img src={logoImg} alt="Maze Runner Ultimate Logo" className="hero-logo" />
+
             <p className="hero-desc">
               Jelajahi labirin tanpa batas. Tantang temanmu dalam mode Multiplayer atau asah otakmu dengan kuis jebakan yang mematikan.
             </p>
