@@ -1,0 +1,132 @@
+:root {
+  --bg: #2c3e50;
+  --panel: #34495e;
+  --text: #ecf0f1;
+  --accent: #e74c3c;
+  --blue: #3498db;
+  --green: #2ecc71;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* PANELS */
+.panel {
+  background: var(--panel);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+
+h1, h2 { margin-bottom: 20px; }
+
+/* BUTTONS */
+.btn-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+button {
+  background: #465f75;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: bold;
+}
+
+button:hover { filter: brightness(1.2); }
+button.active { background: var(--blue); box-shadow: 0 0 10px rgba(52, 152, 219, 0.5); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-large { width: 100%; padding: 15px; background: var(--green); font-size: 1.2rem; }
+.btn-blue { background: var(--blue); width: 100%; margin: 10px 0; }
+.btn-red { background: var(--accent); }
+.btn-green { background: var(--green); }
+.small { padding: 5px 15px; font-size: 0.9rem; }
+
+/* INPUTS */
+.input-group { text-align: left; }
+.inp {
+  width: 100%; padding: 10px; margin-bottom: 10px;
+  border-radius: 5px; border: none; box-sizing: border-box;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.info { font-size: 0.8rem; color: #bdc3c7; text-align: center; }
+
+/* GAME UI */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.turn-badge {
+  padding: 5px 15px;
+  border-radius: 20px;
+  border: 2px solid white;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.game-canvas {
+  background: var(--panel);
+  border: 4px solid white;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  max-width: 100%;
+  height: auto;
+}
+
+.hint { margin-top: 10px; opacity: 0.7; }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.8);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 100;
+}
+
+.modal {
+  background: white; color: #333;
+  padding: 30px; border-radius: 10px;
+  width: 90%; max-width: 400px;
+  text-align: center;
+  border-top: 6px solid var(--accent);
+}
+
+.quiz-options button {
+  display: block; width: 100%;
+  margin: 8px 0; background: var(--panel);
+}
